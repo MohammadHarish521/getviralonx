@@ -22,6 +22,9 @@ export const metadata: Metadata = {
   description:
     "Analyze your post against X's algorithm, get banger ideas, and discover what makes content go viral.",
   keywords: ["X", "Twitter", "viral", "algorithm", "social media", "engagement"],
+  icons: {
+    icon: "/icon.svg",
+  },
   openGraph: {
     title: "ViralX — Test Your X Post Viral Score",
     description: "Analyze your post against X's algorithm and discover what makes content go viral.",
