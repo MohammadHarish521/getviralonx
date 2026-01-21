@@ -1,5 +1,7 @@
 "use client";
 
+import { HiLink } from "react-icons/hi";
+
 const BANGER_IDEAS = [
   {
     template: "I spent [TIME] studying [TOPIC]. Here's what 99% of people get wrong:",
