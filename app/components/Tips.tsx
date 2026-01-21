@@ -1,265 +1,353 @@
 "use client";
 
-import { ENGAGEMENT_WEIGHTS, NEGATIVE_WEIGHTS, VIRAL_FORMULA, POST_ARCHETYPES } from "../lib/analyzer";
-import { HiTag, HiLightningBolt, HiLightBulb, HiXCircle, HiChat, HiRefresh, HiHeart, HiClock, HiDocumentText, HiEmojiHappy, HiEye, HiRefresh as HiRefreshIcon } from "react-icons/hi";
+import { ENGAGEMENT_HIERARCHY, AUTHOR_DIVERSITY, TOPIC_CLUSTERS, FEED_SOURCES, ALGORITHM_MEMORY, NEGATIVE_WEIGHTS } from "../lib/analyzer";
+import { HiTag, HiLightningBolt, HiLightBulb, HiXCircle, HiChat, HiRefresh, HiHeart, HiClock, HiDocumentText, HiEmojiHappy, HiEye, HiBookmark, HiUserGroup, HiExclamation, HiArrowRight, HiReply } from "react-icons/hi";
 
 export default function Tips() {
   return (
     <div id="tips" className="space-y-6 animate-slide-up">
-      {/* Elon's Quote */}
+      {/* Core Truth */}
       <div className="card p-6 border-emerald-500/30 bg-emerald-950/20">
         <div className="flex items-start gap-4">
           <div className="text-3xl">𝕏</div>
           <div>
-            <p className="text-white/90 font-medium italic font-geist mb-2">
-              "Your content isn't bad. Your timing and format is."
+            <p className="text-white/90 font-medium font-geist mb-2">
+              "X is no longer a stage. It is a room.
             </p>
-            <p className="text-sm text-white/50 font-geist">— Elon Musk on the X algorithm</p>
+            <p className="text-white/90 font-medium font-geist mb-2">
+              The algorithm does not reward performance. It rewards <span className="text-emerald-400">presence</span>."
+            </p>
+            <p className="text-sm text-white/50 font-geist mt-3">— After 10+ hours studying the open-sourced code</p>
           </div>
         </div>
       </div>
 
-      {/* EXACT Algorithm Weights from Elon */}
+      {/* What the Algorithm REALLY Does */}
       <div className="card p-6">
+        <h3 className="text-lg font-semibold text-white/90 mb-4 font-geist flex items-center gap-2">
+          <HiLightBulb className="w-5 h-5 text-yellow-400" /> What the Algorithm Actually Does
+        </h3>
+        <p className="text-sm text-white/60 mb-4 font-geist">
+          The X For You feed is powered by a Grok-based transformer model (LLM for recommendations).
+          It doesn't judge posts — it <span className="text-white/90">predicts human behavior</span>:
+        </p>
+        <div className="grid sm:grid-cols-2 gap-3">
+          <div className="p-3 bg-white/5 rounded-lg border border-white/10">
+            <span className="text-sm text-white/80 font-geist">Will someone reply?</span>
+          </div>
+          <div className="p-3 bg-white/5 rounded-lg border border-white/10">
+            <span className="text-sm text-white/80 font-geist">Will they dwell?</span>
+          </div>
+          <div className="p-3 bg-white/5 rounded-lg border border-white/10">
+            <span className="text-sm text-white/80 font-geist">Will they save it?</span>
+          </div>
+          <div className="p-3 bg-white/5 rounded-lg border border-white/10">
+            <span className="text-sm text-white/80 font-geist">Will they mute or block?</span>
+          </div>
+        </div>
+        <p className="text-xs text-white/50 mt-4 font-geist">
+          No hand-written rules. Everything is learned from user behavior. That's why <span className="text-white/70">vibes matter more than format</span>.
+        </p>
+      </div>
+
+      {/* TRUE Engagement Hierarchy */}
+      <div className="card p-6 border-emerald-500/20">
         <h3 className="text-lg font-semibold text-white/90 mb-2 font-geist flex items-center gap-2">
-          <HiTag className="w-5 h-5" /> The X Algorithm Weights
+          <HiTag className="w-5 h-5 text-emerald-400" /> The TRUE Engagement Hierarchy
         </h3>
         <p className="text-sm text-white/60 mb-6 font-geist">
-          Straight from Elon's post — these are the actual multipliers:
+          From the actual weighted scorer logic — this is the real power order:
         </p>
         
-        <div className="space-y-3">
-          {/* Reply - 10x */}
+        <div className="space-y-2">
+          {/* Reply + Response - HIGHEST */}
           <div className="flex items-center justify-between p-4 bg-emerald-950/40 rounded-lg border border-emerald-500/30">
             <div className="flex items-center gap-3">
-              <HiChat className="text-2xl text-emerald-400" />
+              <div className="flex items-center gap-1">
+                <HiChat className="text-xl text-emerald-400" />
+                <HiArrowRight className="text-sm text-emerald-400/50" />
+                <HiReply className="text-xl text-emerald-400" />
+              </div>
               <div>
-                <span className="text-white font-semibold font-geist">Replies</span>
-                <p className="text-xs text-emerald-400/80 font-geist">Highest weight — conversation is king</p>
+                <span className="text-white font-semibold font-geist">Reply + Your Response</span>
+                <p className="text-xs text-emerald-400/80 font-geist">Worth dozens of likes — proves attention, dwell, interaction</p>
               </div>
             </div>
-            <span className="font-mono text-emerald-400 font-bold text-xl">10x</span>
+            <span className="font-mono text-emerald-400 font-bold">HIGHEST</span>
           </div>
           
-          {/* Retweet - 5x */}
-          <div className="flex items-center justify-between p-4 bg-blue-950/30 rounded-lg border border-blue-500/20">
+          {/* Bookmark/Private Share - ELITE */}
+          <div className="flex items-center justify-between p-4 bg-purple-950/30 rounded-lg border border-purple-500/20">
             <div className="flex items-center gap-3">
-              <HiRefresh className="text-2xl text-blue-400" />
+              <HiBookmark className="text-xl text-purple-400" />
               <div>
-                <span className="text-white/90 font-semibold font-geist">Retweets</span>
-                <p className="text-xs text-blue-400/70 font-geist">Amplification signal</p>
+                <span className="text-white/90 font-semibold font-geist">Bookmark / Private Share</span>
+                <p className="text-xs text-purple-400/70 font-geist">"This content has future value"</p>
               </div>
             </div>
-            <span className="font-mono text-blue-400 font-bold text-xl">5x</span>
+            <span className="font-mono text-purple-400 font-bold">ELITE</span>
           </div>
           
-          {/* Likes - 2x */}
+          {/* Like */}
           <div className="flex items-center justify-between p-4 bg-white/5 rounded-lg border border-white/10">
             <div className="flex items-center gap-3">
-              <HiHeart className="text-2xl text-red-400" />
+              <HiHeart className="text-xl text-red-400" />
               <div>
-                <span className="text-white/80 font-semibold font-geist">Likes</span>
-                <p className="text-xs text-white/50 font-geist">Appreciation signal</p>
+                <span className="text-white/80 font-semibold font-geist">Like</span>
+                <p className="text-xs text-white/50 font-geist">Basic appreciation signal</p>
               </div>
             </div>
-            <span className="font-mono text-white/60 font-bold text-xl">2x</span>
+            <span className="font-mono text-white/60 font-bold">GOOD</span>
           </div>
 
-          {/* Hidden multipliers */}
-          <div className="grid sm:grid-cols-2 gap-3 mt-4">
-            <div className="flex items-center justify-between p-3 bg-purple-950/30 rounded-lg border border-purple-500/20">
-              <span className="text-sm text-white/80 font-geist flex items-center gap-2">
-                <HiClock className="w-4 h-4 text-purple-400" /> Dwell Time
-              </span>
-              <span className="font-mono text-sm text-purple-400">Hidden ×</span>
+          {/* Repost */}
+          <div className="flex items-center justify-between p-4 bg-white/5 rounded-lg border border-white/10">
+            <div className="flex items-center gap-3">
+              <HiRefresh className="text-xl text-blue-400" />
+              <div>
+                <span className="text-white/80 font-semibold font-geist">Repost</span>
+                <p className="text-xs text-white/50 font-geist">Amplification</p>
+              </div>
             </div>
-            <div className="flex items-center justify-between p-3 bg-yellow-950/30 rounded-lg border border-yellow-500/20">
-              <span className="text-sm text-white/80 font-geist flex items-center gap-2">
-                <HiLightningBolt className="w-4 h-4 text-yellow-400" /> First Hour
-              </span>
-              <span className="font-mono text-sm text-yellow-400">Velocity ×</span>
-            </div>
+            <span className="font-mono text-white/60 font-bold">GOOD</span>
           </div>
-        </div>
-      </div>
 
-      {/* Viral Post Formula */}
-      <div className="card p-6 border-yellow-500/20 bg-yellow-950/10">
-        <h3 className="text-lg font-semibold text-white/90 mb-2 font-geist flex items-center gap-2">
-          <HiDocumentText className="w-5 h-5" /> The Viral Post Formula
-        </h3>
-        <p className="text-sm text-white/60 mb-4 font-geist">
-          Tested on 1,247 posts. The ones that hit 100K+ all follow this exact formula:
-        </p>
-        
-        <div className="space-y-3">
-          <div className="flex items-start gap-4 p-4 bg-white/5 rounded-lg">
-            <span className="text-2xl font-bold text-yellow-400">1</span>
-            <div>
-              <h4 className="font-semibold text-white/90 font-geist">Hook in 3 words or less</h4>
-              <p className="text-sm text-white/60 font-geist mt-1">
-                "Unpopular opinion:" • "Hot take:" • "Truth bomb:" • "Stop doing this"
-              </p>
+          {/* Scroll Past */}
+          <div className="flex items-center justify-between p-4 bg-white/5 rounded-lg border border-white/10">
+            <div className="flex items-center gap-3">
+              <HiArrowRight className="text-xl text-white/40" />
+              <div>
+                <span className="text-white/60 font-semibold font-geist">Scroll Past</span>
+                <p className="text-xs text-white/40 font-geist">Immediate downgrade</p>
+              </div>
             </div>
+            <span className="font-mono text-white/40">NEUTRAL</span>
           </div>
-          
-          <div className="flex items-start gap-4 p-4 bg-white/5 rounded-lg">
-            <span className="text-2xl font-bold text-yellow-400">2</span>
-            <div>
-              <h4 className="font-semibold text-white/90 font-geist">Pattern interrupt in line 2</h4>
-              <p className="text-sm text-white/60 font-geist mt-1">
-                "It's not." • "They're wrong." • "But actually..." • "Here's the thing:"
-              </p>
-            </div>
-          </div>
-          
-          <div className="flex items-start gap-4 p-4 bg-white/5 rounded-lg">
-            <span className="text-2xl font-bold text-yellow-400">3</span>
-            <div>
-              <h4 className="font-semibold text-white/90 font-geist">Value bomb by line 4</h4>
-              <p className="text-sm text-white/60 font-geist mt-1">
-                Give them a reason to keep reading. Stats, insights, or a bold claim.
-              </p>
-            </div>
-          </div>
-          
-          <div className="flex items-start gap-4 p-4 bg-white/5 rounded-lg">
-            <span className="text-2xl font-bold text-yellow-400">4</span>
-            <div>
-              <h4 className="font-semibold text-white/90 font-geist">CTA that doesn't feel like a CTA</h4>
-              <p className="text-sm text-white/60 font-geist mt-1">
-                "Thoughts?" • "Who else?" • "(And I said what I said.)" • "👇"
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
 
-      {/* Post Archetypes */}
-      <div className="card p-6">
-        <h3 className="text-lg font-semibold text-white/90 mb-4 font-geist flex items-center gap-2">
-          <HiEmojiHappy className="w-5 h-5" /> Post Archetypes That Work
-        </h3>
-        
-        <div className="space-y-4">
-          {/* Reply Magnet */}
-          <div className="p-4 bg-emerald-950/20 rounded-lg border border-emerald-500/20">
-            <div className="flex items-center gap-2 mb-2">
-              <HiChat className="text-lg text-emerald-400" />
-              <h4 className="font-semibold text-emerald-400 font-geist">Reply Magnet</h4>
-              <span className="text-xs bg-emerald-500/20 text-emerald-400 px-2 py-0.5 rounded font-geist">10x weight</span>
+          {/* Mute/Block */}
+          <div className="flex items-center justify-between p-4 bg-red-950/30 rounded-lg border border-red-900/30">
+            <div className="flex items-center gap-3">
+              <HiXCircle className="text-xl text-red-400" />
+              <div>
+                <span className="text-white/80 font-semibold font-geist">Mute / Block</span>
+                <p className="text-xs text-red-400/70 font-geist">Suppresses reach for WEEKS</p>
+              </div>
             </div>
-            <p className="text-sm text-white/60 font-geist mb-2">Conversation starter • Highest algorithm weight</p>
-            <p className="text-xs text-white/50 font-geist">
-              Unpopular opinions • Hot takes • Direct questions • "Change my mind" • Controversial stances
-            </p>
-          </div>
-          
-          {/* Share Trigger */}
-          <div className="p-4 bg-blue-950/20 rounded-lg border border-blue-500/20">
-            <div className="flex items-center gap-2 mb-2">
-              <HiRefreshIcon className="text-lg text-blue-400" />
-              <h4 className="font-semibold text-blue-400 font-geist">Share Trigger</h4>
-              <span className="text-xs bg-blue-500/20 text-blue-400 px-2 py-0.5 rounded font-geist">5x weight</span>
-            </div>
-            <p className="text-sm text-white/60 font-geist mb-2">DM & repost worthy • Identity-reinforcing</p>
-            <p className="text-xs text-white/50 font-geist">
-              "Save this" • Thread format • Actionable lists • Step-by-step guides • "Send to a friend who..."
-            </p>
-          </div>
-          
-          {/* Dwell Maximizer */}
-          <div className="p-4 bg-purple-950/20 rounded-lg border border-purple-500/20">
-            <div className="flex items-center gap-2 mb-2">
-              <HiEye className="text-lg text-purple-400" />
-              <h4 className="font-semibold text-purple-400 font-geist">Dwell Maximizer</h4>
-              <span className="text-xs bg-purple-500/20 text-purple-400 px-2 py-0.5 rounded font-geist">Hidden ×</span>
-            </div>
-            <p className="text-sm text-white/60 font-geist mb-2">Stops the scroll • Hidden multiplier boost</p>
-            <p className="text-xs text-white/50 font-geist">
-              Story format • Long threads • Video content • Carousels • Engaging visuals
-            </p>
+            <span className="font-mono text-red-400 font-bold">BRUTAL</span>
           </div>
         </div>
-      </div>
 
-      {/* First Hour Velocity */}
-      <div className="card p-6 border-yellow-500/20">
-        <h3 className="text-lg font-semibold text-white/90 mb-4 font-geist flex items-center gap-2">
-          <HiClock className="w-5 h-5" /> First Hour Velocity
-        </h3>
-        <p className="text-sm text-white/60 mb-4 font-geist">
-          Engagement in the first hour determines if your post gets distributed:
-        </p>
-        <div className="space-y-2">
-          <div className="flex items-center justify-between p-3 bg-yellow-950/30 rounded-lg border border-yellow-500/20">
-            <span className="text-white/90 font-geist">First 15 minutes</span>
-            <span className="font-mono text-yellow-400 font-bold">Critical window</span>
-          </div>
-          <div className="flex items-center justify-between p-3 bg-white/5 rounded-lg border border-white/10">
-            <span className="text-white/70 font-geist">First hour</span>
-            <span className="font-mono text-yellow-400/80">Make or break</span>
-          </div>
-          <div className="flex items-center justify-between p-3 bg-white/5 rounded-lg border border-white/10">
-            <span className="text-white/70 font-geist">After first hour</span>
-            <span className="font-mono text-white/40">Organic only</span>
-          </div>
-        </div>
-        <p className="text-xs text-white/50 mt-4 font-geist flex items-center gap-2">
-          <HiLightBulb className="w-4 h-4 text-yellow-400" /> Tip: Reply to every comment in the first hour. Your engagement counts too.
-        </p>
-      </div>
-
-      {/* Negative Signals */}
-      <div className="card p-6 border-red-900/30">
-        <h3 className="text-lg font-semibold text-white/90 mb-4 font-geist flex items-center gap-2">
-          <HiXCircle className="w-5 h-5" /> What Tanks Your Reach
-        </h3>
-        <div className="grid sm:grid-cols-2 gap-3">
-          <div className="flex items-center justify-between p-3 bg-red-950/30 rounded-lg border border-red-900/30">
-            <span className="text-sm text-white/80 font-geist">Report</span>
-            <span className="font-mono text-sm text-red-400">-50x</span>
-          </div>
-          <div className="flex items-center justify-between p-3 bg-red-950/30 rounded-lg border border-red-900/30">
-            <span className="text-sm text-white/80 font-geist">Block</span>
-            <span className="font-mono text-sm text-red-400">-25x</span>
-          </div>
-          <div className="flex items-center justify-between p-3 bg-red-950/30 rounded-lg border border-red-900/30">
-            <span className="text-sm text-white/80 font-geist">Mute</span>
-            <span className="font-mono text-sm text-red-400">-15x</span>
-          </div>
-          <div className="flex items-center justify-between p-3 bg-red-950/30 rounded-lg border border-red-900/30">
-            <span className="text-sm text-white/80 font-geist">Not Interested</span>
-            <span className="font-mono text-sm text-red-400">-5x</span>
-          </div>
-        </div>
-        <div className="mt-4 p-3 bg-red-950/20 rounded-lg">
-          <p className="text-sm text-white/60 font-geist">
-            <span className="text-red-400 font-semibold">Avoid:</span> Hard CTAs, excessive hashtags, spammy language, link-in-bio mentions, DM-for-more tactics
+        <div className="mt-4 p-3 bg-emerald-950/20 rounded-lg border border-emerald-500/20">
+          <p className="text-sm text-white/70 font-geist">
+            <span className="text-emerald-400 font-semibold">Key insight:</span> A reply followed by your response is worth dozens of likes because it proves attention, dwell time, and human interaction. This single insight explains almost everything.
           </p>
         </div>
       </div>
 
-      {/* Pattern Recognition Quote */}
-      <div className="card p-6 bg-white/5">
-        <div className="flex items-start gap-4">
-          <div className="text-3xl">𝕏</div>
-          <div>
-            <p className="text-white/90 font-geist mb-2">
-              "The best content creators aren't 'creative.'
+      {/* Dwell Time is KING */}
+      <div className="card p-6 border-yellow-500/20 bg-yellow-950/10">
+        <h3 className="text-lg font-semibold text-white/90 mb-4 font-geist flex items-center gap-2">
+          <HiClock className="w-5 h-5 text-yellow-400" /> Dwell Time is KING (Not Likes)
+        </h3>
+        <p className="text-sm text-white/60 mb-4 font-geist">
+          The AI tracks dwell time aggressively:
+        </p>
+        <div className="space-y-3">
+          <div className="flex items-start gap-3 p-3 bg-white/5 rounded-lg">
+            <span className="text-emerald-400 mt-1">↑</span>
+            <p className="text-sm text-white/80 font-geist">
+              If users <span className="text-emerald-400 font-medium">stop, read, expand, or watch</span> — your score rises
             </p>
-            <p className="text-white/90 font-geist mb-2">
-              They're pattern recognizers.
+          </div>
+          <div className="flex items-start gap-3 p-3 bg-white/5 rounded-lg">
+            <span className="text-red-400 mt-1">↓</span>
+            <p className="text-sm text-white/80 font-geist">
+              If they <span className="text-red-400 font-medium">scroll past</span> — you're downgraded immediately
             </p>
-            <p className="text-white/90 font-geist mb-2">
-              They see what works, understand WHY, and reverse-engineer it.
-            </p>
-            <p className="text-white/70 font-geist italic mb-3">
-              Creativity is just theft with extra steps."
-            </p>
-            <p className="text-sm text-white/50 font-geist">— Elon Musk</p>
           </div>
         </div>
+        <div className="mt-4 p-3 bg-yellow-950/20 rounded-lg border border-yellow-500/20">
+          <p className="text-sm text-white/70 font-geist">
+            <span className="text-yellow-400 font-semibold">Why threads & videos work:</span> They slow people down. Replies help because people return to read responses.
+          </p>
+        </div>
+        <p className="text-xs text-white/50 mt-3 font-geist italic">
+          If you don't stop the scroll, nothing else matters.
+        </p>
+      </div>
+
+      {/* Why Being a Reply Guy Wins */}
+      <div className="card p-6 border-emerald-500/20">
+        <h3 className="text-lg font-semibold text-white/90 mb-4 font-geist flex items-center gap-2">
+          <HiChat className="w-5 h-5 text-emerald-400" /> Why Being a Reply Guy Wins in 2026
+        </h3>
+        <p className="text-sm text-white/60 mb-4 font-geist">
+          The algorithm is optimized for <span className="text-white/90">interaction loops</span>, not broadcasting.
+        </p>
+        <div className="space-y-2">
+          <div className="flex items-start gap-3 p-3 bg-emerald-950/20 rounded-lg border border-emerald-500/20">
+            <span className="text-emerald-400">✓</span>
+            <p className="text-sm text-white/70 font-geist">Increases dwell time across the thread</p>
+          </div>
+          <div className="flex items-start gap-3 p-3 bg-emerald-950/20 rounded-lg border border-emerald-500/20">
+            <span className="text-emerald-400">✓</span>
+            <p className="text-sm text-white/70 font-geist">Signals meaningful engagement to the LLM</p>
+          </div>
+          <div className="flex items-start gap-3 p-3 bg-emerald-950/20 rounded-lg border border-emerald-500/20">
+            <span className="text-emerald-400">✓</span>
+            <p className="text-sm text-white/70 font-geist">Reinforces your topic cluster</p>
+          </div>
+          <div className="flex items-start gap-3 p-3 bg-emerald-950/20 rounded-lg border border-emerald-500/20">
+            <span className="text-emerald-400">✓</span>
+            <p className="text-sm text-white/70 font-geist">Reduces negative signals like mutes</p>
+          </div>
+        </div>
+        <div className="mt-4 p-3 bg-white/5 rounded-lg">
+          <p className="text-sm text-white/70 font-geist">
+            <span className="text-red-400">Posting and disappearing kills reach quietly.</span><br/>
+            <span className="text-emerald-400">Replying keeps posts alive.</span>
+          </p>
+        </div>
+        <p className="text-xs text-white/50 mt-3 font-geist italic">
+          Being a reply guy is not cringe anymore. It's optimal behavior.
+        </p>
+      </div>
+
+      {/* Author Diversity - Why Posting More Doesn't Help */}
+      <div className="card p-6 border-red-900/20">
+        <h3 className="text-lg font-semibold text-white/90 mb-4 font-geist flex items-center gap-2">
+          <HiExclamation className="w-5 h-5 text-red-400" /> Why Posting More Doesn't Help
+        </h3>
+        <p className="text-sm text-white/60 mb-4 font-geist">
+          There is explicit <span className="text-white/90">author diversity logic</span> in the system:
+        </p>
+        <div className="space-y-3">
+          <div className="p-4 bg-red-950/20 rounded-lg border border-red-900/20">
+            <p className="text-sm text-white/80 font-geist">
+              Each new post <span className="text-red-400">slightly decays</span> the next one
+            </p>
+          </div>
+          <div className="p-4 bg-red-950/20 rounded-lg border border-red-900/20">
+            <p className="text-sm text-white/80 font-geist">
+              Posting many times in a short window <span className="text-red-400">REDUCES</span> visibility
+            </p>
+          </div>
+        </div>
+        <div className="mt-4 p-3 bg-white/5 rounded-lg">
+          <p className="text-sm text-white/70 font-geist">
+            <span className="text-emerald-400 font-medium">Quality beats quantity</span>, but <span className="text-emerald-400 font-medium">conversation beats both</span>.
+            <br/><br/>
+            One strong reply on a high-performing post can outperform multiple standalone tweets.
+          </p>
+        </div>
+      </div>
+
+      {/* Topic Clusters - Stay in Your Lane */}
+      <div className="card p-6 border-purple-500/20">
+        <h3 className="text-lg font-semibold text-white/90 mb-4 font-geist flex items-center gap-2">
+          <HiUserGroup className="w-5 h-5 text-purple-400" /> Stay in Your Lane (Topic Clusters)
+        </h3>
+        <p className="text-sm text-white/60 mb-4 font-geist">
+          The system groups users into <span className="text-white/90">topic clusters</span>.
+        </p>
+        <div className="p-4 bg-purple-950/20 rounded-lg border border-purple-500/20 mb-3">
+          <p className="text-sm text-white/80 font-geist">
+            If you constantly drift between unrelated topics, the model <span className="text-purple-400">loses confidence</span> in who to show your posts to — and <span className="text-red-400">distribution collapses</span>.
+          </p>
+        </div>
+        <div className="p-3 bg-white/5 rounded-lg">
+          <p className="text-sm text-white/70 font-geist">
+            <span className="text-emerald-400">Replying inside your niche</span> is the safest way to grow without confusing the AI.
+          </p>
+        </div>
+      </div>
+
+      {/* Feed Sources */}
+      <div className="card p-6">
+        <h3 className="text-lg font-semibold text-white/90 mb-4 font-geist flex items-center gap-2">
+          <HiEye className="w-5 h-5" /> Where Your Feed Actually Comes From
+        </h3>
+        <div className="space-y-3">
+          <div className="p-4 bg-blue-950/20 rounded-lg border border-blue-500/20">
+            <h4 className="font-semibold text-blue-400 font-geist mb-1">In-Network</h4>
+            <p className="text-sm text-white/60 font-geist">Posts from people you follow — fast, fresh, familiar</p>
+          </div>
+          <div className="p-4 bg-purple-950/20 rounded-lg border border-purple-500/20">
+            <h4 className="font-semibold text-purple-400 font-geist mb-1">Out-of-Network</h4>
+            <p className="text-sm text-white/60 font-geist">ML-discovered posts from global pool — how strangers go viral</p>
+          </div>
+        </div>
+        <div className="mt-4 p-3 bg-white/5 rounded-lg">
+          <p className="text-sm text-white/70 font-geist">
+            Both are ranked by the same AI model.<br/>
+            <span className="text-white/90 font-medium">Being followed doesn't guarantee reach. Engagement does.</span>
+          </p>
+        </div>
+      </div>
+
+      {/* Negative Signals are Brutal */}
+      <div className="card p-6 border-red-900/30">
+        <h3 className="text-lg font-semibold text-white/90 mb-4 font-geist flex items-center gap-2">
+          <HiXCircle className="w-5 h-5 text-red-400" /> Negative Signals are BRUTAL
+        </h3>
+        <p className="text-sm text-white/60 mb-4 font-geist">
+          Mutes and blocks carry <span className="text-red-400 font-medium">far more weight</span> than unfollows.
+        </p>
+        <div className="p-4 bg-red-950/30 rounded-lg border border-red-900/30 mb-3">
+          <p className="text-sm text-white/80 font-geist">
+            One annoying pattern repeated enough times can <span className="text-red-400 font-medium">suppress your reach for weeks</span>.
+          </p>
+          <p className="text-xs text-white/50 font-geist mt-2">
+            The system remembers.
+          </p>
+        </div>
+        <div className="p-3 bg-white/5 rounded-lg">
+          <p className="text-sm text-white/70 font-geist">
+            <span className="text-emerald-400">Good reply guys</span> add context, clarity, or value.<br/>
+            <span className="text-red-400">Bad ones</span> spam.<br/>
+            <span className="text-white/50 italic">The AI knows the difference.</span>
+          </p>
+        </div>
+      </div>
+
+      {/* The Simple Truth */}
+      <div className="card p-6 bg-gradient-to-br from-emerald-950/30 to-blue-950/30 border-emerald-500/20">
+        <h3 className="text-lg font-semibold text-white/90 mb-4 font-geist flex items-center gap-2">
+          <HiLightBulb className="w-5 h-5 text-yellow-400" /> The Simple Truth (After 10+ Hours in the Code)
+        </h3>
+        <div className="space-y-3">
+          <div className="flex items-center gap-3 p-3 bg-white/5 rounded-lg">
+            <span className="text-emerald-400 font-bold">1</span>
+            <span className="text-white/80 font-geist">Reply every day</span>
+          </div>
+          <div className="flex items-center gap-3 p-3 bg-white/5 rounded-lg">
+            <span className="text-emerald-400 font-bold">2</span>
+            <span className="text-white/80 font-geist">Respond to your comments</span>
+          </div>
+          <div className="flex items-center gap-3 p-3 bg-white/5 rounded-lg">
+            <span className="text-emerald-400 font-bold">3</span>
+            <span className="text-white/80 font-geist">Write things worth saving</span>
+          </div>
+          <div className="flex items-center gap-3 p-3 bg-white/5 rounded-lg">
+            <span className="text-emerald-400 font-bold">4</span>
+            <span className="text-white/80 font-geist">Stay in your niche</span>
+          </div>
+          <div className="flex items-center gap-3 p-3 bg-white/5 rounded-lg">
+            <span className="text-emerald-400 font-bold">5</span>
+            <span className="text-white/80 font-geist">Keep people on the app</span>
+          </div>
+          <div className="flex items-center gap-3 p-3 bg-white/5 rounded-lg">
+            <span className="text-emerald-400 font-bold">6</span>
+            <span className="text-white/80 font-geist">Post when you have something worth saying</span>
+          </div>
+          <div className="flex items-center gap-3 p-3 bg-white/5 rounded-lg">
+            <span className="text-emerald-400 font-bold">7</span>
+            <span className="text-white/80 font-geist">Reply like you actually care</span>
+          </div>
+        </div>
+        <p className="text-sm text-emerald-400 mt-4 font-geist italic text-center">
+          The algorithm agrees.
+        </p>
       </div>
     </div>
   );
